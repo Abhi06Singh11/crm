@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyBestGuide | Smart Business Growth Software</title>
+    <meta name="description" content="Simple, powerful CRM software built to help small businesses grow. Managed leads, sales, and customers in one platform.">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: { 850: '#1e293b', 950: '#020617' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Theme Init -->
+    <script>
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+        } else {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; transition: background-color 0.3s ease, color 0.3s ease; }
+        
+        /* Hide scrollbar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Preloader */
+        #preloader { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(135deg, #0f172a, #1e293b); z-index: 9999; transition: opacity 0.8s ease, visibility 0.8s ease; }
+        #preloader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+        .infinity { width: 140px; height: auto; }
+        #outline { stroke-dasharray: 2.42px, 242.77px; stroke-dashoffset: 0; animation: anim 1.6s linear infinite; }
+        @keyframes anim { 12.5% { stroke-dasharray: 33.98px, 242.77px; stroke-dashoffset: -26.7px; } 43.75% { stroke-dasharray: 84.97px, 242.77px; stroke-dashoffset: -84.97px; } 100% { stroke-dasharray: 2.42px, 242.77px; stroke-dashoffset: -240.34px; } }
+        .brand { margin-top: 25px; font-size: 30px; font-weight: 700; color: white; letter-spacing: 1px; }
+        .tagline { margin-top: 10px; font-size: 14px; color: #94a3b8; height: 20px; border-right: 2px solid #22d3ee; animation: blinkCursor .8s infinite; }
+        @keyframes blinkCursor { 0%, 100% { border-color: #22d3ee; } 50% { border-color: transparent; } }
+
+        /* Custom UI */
+        .glass-nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .text-balance { text-wrap: balance; }
+        input:focus, textarea:focus, select:focus { outline: 2px solid #3B82F6; outline-offset: 1px; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15); }
+        select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.25rem; }
+        
+        /* Animations */
+        .reveal-on-scroll { opacity: 0; transform: translateY(20px); transition: all 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+        .delay-100 { transition-delay: 100ms; } 
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        
+        @keyframes gentle-pulse { 0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); } 70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); } 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); } }
+        .popular-card-pulse { animation: gentle-pulse 6s infinite; }
+        .premium-card-shadow { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        .dark .premium-card-shadow { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5), 0 0 15px rgba(59,130,246,0.1); }
+        
+        .btn-interaction:hover { transform: scale(1.02); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .mobile-sticky-bar { transform: translateY(100%); transition: transform 0.3s ease-out; }
+        .mobile-sticky-bar.visible { transform: translateY(0); }
+
+        /* Spinner */
+        .spinner-container { display: none; width: 24px; height: 24px; position: relative; }
+        .spinner-container.active { display: inline-block; }
+        .ldio-double-ring { width: 100%; height: 100%; transform: scale(0.24); transform-origin: 0 0; }
+        .ldio-double-ring > div { position: absolute; width: 80px; height: 80px; top: 10px; left: 10px; border-radius: 50%; border: 8px solid #000; border-color: #3B82F6 transparent #3B82F6 transparent; animation: spin 1s linear infinite; }
+        .ldio-double-ring > div:nth-child(2) { width: 60px; height: 60px; top: 20px; left: 20px; border-color: transparent #60A5FA transparent #60A5FA; animation-direction: reverse; }
+        @keyframes spin { 0% { transform: rotate(0) } 100% { transform: rotate(360deg) } }
+
+        /* WhatsApp */
+        #wa-container { position: fixed; bottom: 20px; left: 20px; z-index: 1000; }
+        .whatsapp-float { width: 60px; height: 60px; background-color: #25D366; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; text-decoration: none; box-shadow: 2px 2px 10px rgba(0,0,0,0.3); transition: 0.3s; }
+        .whatsapp-float:hover { background-color: #1ebe5d; transform: scale(1.1); }
+        .wa-close { position: absolute; top: -8px; right: -8px; background: #ff4d4d; color: white; width: 20px; height: 20px; font-size: 12px; border-radius: 50%; text-align: center; line-height: 20px; cursor: pointer; }
+    </style>
+</head>
+
+<body class="loading text-slate-800 bg-white dark:bg-slate-950 dark:text-slate-200 antialiased selection:bg-blue-200 selection:text-blue-900 dark:selection:bg-blue-900 dark:selection:text-blue-100">
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <svg class="infinity" viewBox="0 0 187.3 93.7">
+            <defs>
+                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#6366f1" />
+                    <stop offset="100%" stop-color="#22d3ee" />
+                </linearGradient>
+            </defs>
+            <path d="M93.9,46.4c9.3,9.5,13.8,17.9,23.5,17.9s17.5-7.8,17.5-17.5s-7.8-17.6-17.5-17.5c-9.7,0.1-13.3,7.2-22.1,17.1 c-8.9,8.8-15.7,17.9-25.4,17.9s-17.5-7.8-17.5-17.5s7.8-17.5,17.5-17.5S86.2,38.6,93.9,46.4z" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="url(#gradient)" id="outline"></path>
+        </svg>
+        <div class="brand">MyBestGuide</div>
+        <div class="tagline" id="typewriter"></div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="fixed w-full top-0 z-50 glass-nav bg-white/90 dark:bg-slate-950/90 border-b border-slate-100 dark:border-slate-800 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer group" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center mr-2 shadow-lg group-hover:bg-blue-500 transition-colors">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">MyBestGuide <span class="text-blue-600 dark:text-blue-400">CRM</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#features" class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors">Features</a>
+                    <a href="#solutions" class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors">Solutions</a>
+                    <a href="#pricing" class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors">Pricing</a>
+                    <a href="#support" class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors">Support</a>
+                </nav>
+
+                <div class="hidden md:flex items-center space-x-4">
+                    <button id="theme-toggle" class="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle Dark Mode">
+                        <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z" clip-rule="evenodd"></path></svg>
+                        <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    </button>
+                    <a href="#demo" class="bg-blue-600 hover:bg-blue-500 text-white px-6 py-2.5 rounded-lg font-semibold transition-all transform hover:scale-105 shadow-md shadow-blue-600/20">Request Demo</a>
+                </div>
+
+                <!-- Mobile Buttons -->
+                <div class="md:hidden flex items-center space-x-2">
+                    <button id="mobile-theme-toggle" class="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        <svg id="mobile-theme-toggle-light-icon" class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z" clip-rule="evenodd"></path></svg>
+                        <svg id="mobile-theme-toggle-dark-icon" class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-slate-600 dark:text-slate-300 hover:text-blue-600 p-2 focus:outline-none">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col">
+                <a href="#features" class="block px-3 py-3 text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md">Features</a>
+                <a href="#solutions" class="block px-3 py-3 text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md">Solutions</a>
+                <a href="#pricing" class="block px-3 py-3 text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md">Pricing</a>
+                <a href="#support" class="block px-3 py-3 text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md">Support</a>
+                <a href="#demo" class="block w-full text-center mt-4 bg-blue-600 text-white px-3 py-4 rounded-lg font-bold shadow-lg hover:bg-blue-500">Request Demo</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden relative">
+        <div class="absolute inset-0 z-0 pointer-events-none">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-blue-50/50 dark:bg-blue-900/10 blur-[100px] rounded-full"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h1 class="reveal-on-scroll text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-6 text-balance">
+                Smart CRM Software Built to <span class="text-blue-600 dark:text-blue-400">Grow Your Business</span>, Not Complicate It.
+            </h1>
+            <p class="reveal-on-scroll delay-100 max-w-3xl mx-auto text-lg sm:text-xl text-slate-600 dark:text-slate-400 mb-10 leading-relaxed text-balance">
+                Manage leads, customers, and sales in one simple platform. Trusted by businesses worldwide and built with reliable Indian engineering expertise.
+            </p>
+            <div class="reveal-on-scroll delay-200 flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#demo" onclick="selectPlan('Start Free Trial')" class="btn-interaction flex items-center justify-center px-8 py-4 border border-transparent text-lg font-bold rounded-lg text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/30">Start Free Trial</a>
+                <a href="#demo" class="btn-interaction flex items-center justify-center px-8 py-4 border border-slate-200 dark:border-slate-700 text-lg font-semibold rounded-lg text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700">Request a Demo</a>
+            </div>
+            <div class="reveal-on-scroll delay-300 mt-12 pt-8 border-t border-slate-100 dark:border-slate-800">
+                <p class="text-sm font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-4">Trusted by 500+ global teams</p>
+                <div class="flex flex-wrap justify-center gap-8 opacity-60 grayscale dark:opacity-40">
+                    <div class="h-8 font-bold text-xl text-slate-500 dark:text-slate-400">ACME Corp</div>
+                    <div class="h-8 font-bold text-xl text-slate-500 dark:text-slate-400">GlobalTech</div>
+                    <div class="h-8 font-bold text-xl text-slate-500 dark:text-slate-400">Vertex</div>
+                    <div class="h-8 font-bold text-xl text-slate-500 dark:text-slate-400">Starlight</div>
+                    <div class="h-8 font-bold text-xl text-slate-500 dark:text-slate-400">NexGen</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTIONS -->
+       <section id="solutions" class="py-20 bg-slate-50 dark:bg-slate-900 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <h2 class="text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">Why Most CRMs Fail Small Businesses</h2>
+                <p class="mt-4 text-lg text-slate-600 dark:text-slate-400">Stop paying for features you don't use and complexity you don't need.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- The Problem -->
+                <div class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-red-100 dark:border-red-900/30 relative overflow-hidden reveal-on-scroll delay-100">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-red-500"></div>
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-6 flex items-center">
+                        <svg class="w-6 h-6 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        The Old Way
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start"><svg class="w-5 h-5 text-red-400 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg><span class="text-slate-600 dark:text-slate-300">Overwhelmingly complex interfaces</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-red-400 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg><span class="text-slate-600 dark:text-slate-300">Hidden fees and expensive enterprise plans</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-red-400 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg><span class="text-slate-600 dark:text-slate-300">Non-existent support for small teams</span></li>
+                    </ul>
+                </div>
+                <!-- The Solution -->
+                <div class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-xl border border-blue-100 dark:border-blue-900/30 relative overflow-hidden transform md:scale-105 z-10 reveal-on-scroll delay-200">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-blue-600"></div>
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-6 flex items-center">
+                        <svg class="w-6 h-6 text-blue-600 dark:text-blue-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        The MyBestGuide Way
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start"><svg class="w-5 h-5 text-blue-500 dark:text-blue-400 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span class="text-slate-700 dark:text-slate-200 font-medium">Clean, intuitive interface anyone can use</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-blue-500 dark:text-blue-400 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span class="text-slate-700 dark:text-slate-200 font-medium">Transparent, affordable flat-rate pricing</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-blue-500 dark:text-blue-400 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span class="text-slate-700 dark:text-slate-200 font-medium">Dedicated human support via email & chat</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+     <section id="features" class="py-20 bg-white dark:bg-slate-950 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <span class="text-blue-600 dark:text-blue-400 font-semibold tracking-wider uppercase text-sm">Features</span>
+                <h2 class="text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl mt-2">Everything You Need to Manage Sales</h2>
+                <p class="mt-4 text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Powerful enough for experts, simple enough for beginners.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="reveal-on-scroll delay-100 p-6 rounded-xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-200 dark:hover:border-blue-800 hover:shadow-lg dark:hover:shadow-blue-900/10 transition-all group cursor-pointer">
+                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg flex items-center justify-center mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Lead & Contact Mgmt</h3>
+                    <p class="text-slate-600 dark:text-slate-400">Centralize all your customer data. Never lose a phone number or email chain again.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="reveal-on-scroll delay-200 p-6 rounded-xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-200 dark:hover:border-blue-800 hover:shadow-lg dark:hover:shadow-blue-900/10 transition-all group cursor-pointer">
+                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg flex items-center justify-center mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Visual Sales Pipeline</h3>
+                    <p class="text-slate-600 dark:text-slate-400">Drag and drop deals through stages. Know exactly where your revenue stands.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="reveal-on-scroll delay-300 p-6 rounded-xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-200 dark:hover:border-blue-800 hover:shadow-lg dark:hover:shadow-blue-900/10 transition-all group cursor-pointer">
+                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg flex items-center justify-center mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Task Reminders</h3>
+                    <p class="text-slate-600 dark:text-slate-400">Automated follow-ups and task lists so you never drop the ball on a hot lead.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="reveal-on-scroll delay-100 p-6 rounded-xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-200 dark:hover:border-blue-800 hover:shadow-lg dark:hover:shadow-blue-900/10 transition-all group cursor-pointer">
+                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg flex items-center justify-center mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Team Roles</h3>
+                    <p class="text-slate-600 dark:text-slate-400">Control who sees what. Set permissions for sales reps, managers, and admins.</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="reveal-on-scroll delay-200 p-6 rounded-xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-200 dark:hover:border-blue-800 hover:shadow-lg dark:hover:shadow-blue-900/10 transition-all group cursor-pointer">
+                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg flex items-center justify-center mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Reports & Analytics</h3>
+                    <p class="text-slate-600 dark:text-slate-400">Simple dashboards that show sales performance, conversion rates, and forecasts.</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="reveal-on-scroll delay-300 p-6 rounded-xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-200 dark:hover:border-blue-800 hover:shadow-lg dark:hover:shadow-blue-900/10 transition-all group cursor-pointer">
+                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg flex items-center justify-center mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Bank-Grade Security</h3>
+                    <p class="text-slate-600 dark:text-slate-400">Your data is encrypted and backed up daily. Secure PHP architecture you can trust.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST -->
+    <section class="py-16 bg-blue-900 dark:bg-blue-950 text-white relative overflow-hidden">
+        <div class="absolute right-0 bottom-0 opacity-10">
+            <svg class="w-64 h-64" fill="currentColor" viewBox="0 0 200 200"><path d="M45.7,98.9c-0.2,1.3-0.3,2.7-0.3,4c0,27.1,22,49.1,49.1,49.1s49.1-22,49.1-49.1c0-12.7-4.8-24.3-12.8-33.1"></path></svg>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">World-Class Engineering, Ethical Business</h2>
+                    <p class="text-blue-200 text-lg mb-6 leading-relaxed">
+                        MyBestGuide is built by a dedicated team of experienced developers in India, delivering Silicon Valley quality code without the inflated costs.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center"><svg class="w-6 h-6 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Transparent communication & accountability</span></li>
+                        <li class="flex items-center"><svg class="w-6 h-6 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Long-term support partners, not just vendors</span></li>
+                        <li class="flex items-center"><svg class="w-6 h-6 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Over 10,000 hours of development & testing</span></li>
+                    </ul>
+                </div>
+                <div class="bg-blue-800 dark:bg-blue-900/50 p-8 rounded-2xl border border-blue-700 dark:border-blue-800/50">
+                    <blockquote class="italic text-lg text-blue-100 mb-6">"We switched to MyBestGuide because the team behind it is responsive, skilled,honest and World-Class Engineering, Ethical Business.The software works perfectly, pricing is very affordable, customization options are available, and the support team is responsive and helpful. Highly recommended!"
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center font-bold text-xl">JD</div>
+                        <div class="ml-4"><div class="font-bold">James Davis</div><div class="text-sm text-blue-300">Founder, UK Logistics Ltd</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS CAROUSEL (FIXED) -->
+    <section id="testimonials" class="py-20 bg-white dark:bg-slate-950 transition-colors border-b border-slate-100 dark:border-slate-800 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal-on-scroll">
+                <span class="text-blue-600 dark:text-blue-400 font-semibold tracking-wider uppercase text-sm">Success Stories</span>
+                <h2 class="text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl mt-2">Loved by Growing Businesses</h2>
+                <p class="mt-4 text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">See why small business owners are switching to MyBestGuide.</p>
+            </div>
+
+            <div class="relative max-w-7xl mx-auto reveal-on-scroll delay-100">
+                <!-- Nav Buttons -->
+                <div class="hidden md:flex justify-end gap-2 mb-4">
+                    <button id="prev-slide" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white transition-colors shadow-sm">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    </button>
+                    <button id="next-slide" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white transition-colors shadow-sm">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Carousel Container -->
+                <div id="testimonial-container" class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-4 px-1">
+                    <!-- Card 1 -->
+                    <div class="snap-center shrink-0 w-[90vw] md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
+                        <div class="h-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                            <div>
+                                <div class="flex text-yellow-400 mb-3 text-sm">★★★★★</div>
+                                <p class="text-slate-700 dark:text-slate-300 italic leading-relaxed">"Finally, a CRM that doesn't need a degree to understand. My sales team actually uses it, and our follow-up rate has doubled."</p>
+                            </div>
+                            <div class="flex items-center mt-6">
+                                <div class="w-10 h-10 bg-indigo-100 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-300 rounded-full flex items-center justify-center font-bold">RV</div>
+                                <div class="ml-3"><h4 class="font-bold text-slate-900 dark:text-white text-sm">Rahul Verma</h4><p class="text-xs text-slate-500 dark:text-slate-400">Supply Chain Lead</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="snap-center shrink-0 w-[90vw] md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
+                        <div class="h-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                            <div>
+                                <div class="flex text-yellow-400 mb-3 text-sm">★★★★★</div>
+                                <p class="text-slate-700 dark:text-slate-300 italic leading-relaxed">"The one-time setup fee saved us thousands compared to subscriptions. The ROI was immediate."</p>
+                            </div>
+                            <div class="flex items-center mt-6">
+                                <div class="w-10 h-10 bg-pink-100 dark:bg-pink-900 text-pink-600 dark:text-pink-300 rounded-full flex items-center justify-center font-bold">SM</div>
+                                <div class="ml-3"><h4 class="font-bold text-slate-900 dark:text-white text-sm">Sarah Miller</h4><p class="text-xs text-slate-500 dark:text-slate-400">Boutique Owner</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="snap-center shrink-0 w-[90vw] md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
+                        <div class="h-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                            <div>
+                                <div class="flex text-yellow-400 mb-3 text-sm">★★★★★</div>
+                                <p class="text-slate-700 dark:text-slate-300 italic leading-relaxed">"Support is actual humans, not bots. When I needed a custom field, they guided me through it in minutes."</p>
+                            </div>
+                            <div class="flex items-center mt-6">
+                                <div class="w-10 h-10 bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 rounded-full flex items-center justify-center font-bold">AS</div>
+                                <div class="ml-3"><h4 class="font-bold text-slate-900 dark:text-white text-sm">Arjun Singh</h4><p class="text-xs text-slate-500 dark:text-slate-400">Tech Consultant</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="snap-center shrink-0 w-[90vw] md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
+                        <div class="h-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                            <div>
+                                <div class="flex text-yellow-400 mb-3 text-sm">★★★★★</div>
+                                <p class="text-slate-700 dark:text-slate-300 italic leading-relaxed">"The visual pipeline helped us close 2x more deals. I can see exactly where every prospect stands."</p>
+                            </div>
+                            <div class="flex items-center mt-6">
+                                <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 rounded-full flex items-center justify-center font-bold">JL</div>
+                                <div class="ml-3"><h4 class="font-bold text-slate-900 dark:text-white text-sm">Jessica Lee</h4><p class="text-xs text-slate-500 dark:text-slate-400">Real Estate Agent</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="py-20 bg-slate-50 dark:bg-slate-900 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <h2 class="text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">Simple, Transparent Pricing — You Own the CRM</h2>
+                <p class="mt-4 text-lg text-slate-600 dark:text-slate-400">Pay once to own your CRM. Choose support only if you want ongoing care.</p>
+            </div>
+
+            <!-- ONE-TIME SETUP -->
+            <div class="max-w-4xl mx-auto mb-20 reveal-on-scroll delay-100">
+                <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl overflow-hidden border border-blue-100 dark:border-blue-900 flex flex-col md:flex-row relative">
+                    <div class="absolute top-0 right-0 bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg uppercase tracking-wider z-20">Limited-Time Launch Offer</div>
+                    <div class="bg-blue-600 dark:bg-blue-700 p-8 md:p-12 text-white md:w-2/5 flex flex-col justify-center relative overflow-hidden">
+                        <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white opacity-10 rounded-full"></div>
+                        <h3 class="text-2xl font-bold mb-2 relative z-10">One-Time Setup & Deployment</h3>
+                        <p class="text-blue-100 mb-6 relative z-10">Own your software. No monthly lock-in.</p>
+                        <div class="relative z-10">
+                            <div class="flex items-center space-x-2 text-blue-200 text-lg line-through decoration-red-400 decoration-2 opacity-80 mb-1">$999</div>
+                            <div class="text-4xl font-bold mb-2 text-white">$249 - $499</div>
+                            <div class="inline-block bg-white/20 px-2 py-1 rounded text-xs font-bold uppercase tracking-wide text-white mb-2">Offer ends soon</div>
+                        </div>
+                        <span class="text-sm text-blue-200 uppercase tracking-wide mt-2">One-time payment</span>
+                    </div>
+                    <div class="p-8 md:p-12 md:w-3/5">
+                        <h4 class="font-bold text-slate-900 dark:text-white mb-4 text-lg">Includes Founding Customer Perks:</h4>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start text-slate-600 dark:text-slate-300"><svg class="w-5 h-5 text-green-500 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Full CRM installation & deployment on your server</span></li>
+                            <li class="flex items-start text-slate-600 dark:text-slate-300"><svg class="w-5 h-5 text-green-500 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Custom branding (logo, colors, domain)</span></li>
+                            <li class="flex items-start text-slate-600 dark:text-slate-300"><svg class="w-5 h-5 text-green-500 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Full source code access (PHP)</span></li>
+                            <li class="flex items-start text-slate-600 dark:text-slate-300"><svg class="w-5 h-5 text-green-500 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>User documentation & onboarding guide</span></li>
+                        </ul>
+                        <button onclick="selectPlan('One-Time Setup (Launch Offer)')" class="w-full bg-slate-900 dark:bg-black hover:bg-slate-800 dark:hover:bg-slate-900 text-white font-bold py-4 rounded-lg btn-interaction shadow-lg">Get CRM Setup</button>
+                        <p class="text-xs text-center text-slate-500 dark:text-slate-400 mt-4">Lock in setup pricing today. Support plans optional.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MONTHLY CARE -->
+            <div class="text-center mb-10 reveal-on-scroll">
+                <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Optional Monthly Maintenance & Support</h3>
+                <p class="mt-2 text-slate-600 dark:text-slate-400">Choose support only if you want peace of mind. Cancel anytime.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-20">
+                <!-- Basic -->
+                <div class="reveal-on-scroll delay-100 bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 flex flex-col text-center btn-interaction">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Basic Care</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">For budget-conscious users</p>
+                    <div class="my-6"><span class="text-4xl font-bold text-slate-900 dark:text-white">$99</span><span class="text-slate-500 dark:text-slate-400">/mo</span></div>
+                    <ul class="space-y-3 mb-8 text-sm text-slate-600 dark:text-slate-300 flex-grow">
+                        <li class="flex items-center justify-center"><svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Security updates</li>
+                        <li class="flex items-center justify-center"><svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Bug fixes</li>
+                        <li class="flex items-center justify-center"><svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Email Support (24h)</li>
+                    </ul>
+                    <button onclick="selectPlan('Basic Care')" class="w-full py-3 px-4 bg-white dark:bg-slate-700 border-2 border-slate-200 dark:border-slate-600 text-slate-900 dark:text-white font-bold rounded-lg hover:border-blue-600 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Select Basic</button>
+                </div>
+                <!-- Standard -->
+                <div class="reveal-on-scroll delay-200 bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-2xl border-2 border-blue-600 relative popular-card-pulse flex flex-col text-center transform md:-translate-y-4 z-10 btn-interaction premium-card-shadow">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-blue-600 text-white px-6 py-2 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] shadow-xl z-20 whitespace-nowrap border border-blue-400">Most Popular</div>
+                    <div class="pt-4">
+                        <h3 class="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Standard Care</h3>
+                        <p class="text-blue-600 dark:text-blue-400 text-sm mt-1 font-bold">Recommended for active businesses</p>
+                    </div>
+                    <div class="my-8"><span class="text-5xl font-black text-slate-900 dark:text-white tracking-tighter">$199</span><span class="text-slate-500 dark:text-slate-400 font-bold text-lg">/mo</span></div>
+                    <ul class="space-y-4 mb-10 text-base text-slate-700 dark:text-slate-200 flex-grow">
+                        <li class="flex items-center justify-center font-medium"><svg class="w-5 h-5 text-blue-600 dark:text-blue-400 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Everything in Basic</li>
+                        <li class="flex items-center justify-center font-medium"><svg class="w-5 h-5 text-blue-600 dark:text-blue-400 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Monthly Health Check</li>
+                        <li class="flex items-center justify-center font-medium"><svg class="w-5 h-5 text-blue-600 dark:text-blue-400 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>1 hr/mo small fixes</li>
+                        <li class="flex items-center justify-center font-medium"><svg class="w-5 h-5 text-blue-600 dark:text-blue-400 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Backup Monitoring</li>
+                    </ul>
+                    <button onclick="selectPlan('Standard Care')" class="w-full py-4 px-4 bg-blue-600 text-white font-black rounded-xl hover:bg-blue-700 transition-all shadow-xl shadow-blue-600/40 uppercase tracking-widest text-sm">Select Standard</button>
+                </div>
+                <!-- Premium -->
+                <div class="reveal-on-scroll delay-300 bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 flex flex-col text-center btn-interaction">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Premium Care</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">For scaling teams</p>
+                    <div class="my-6"><span class="text-4xl font-bold text-slate-900 dark:text-white">$249</span><span class="text-slate-500 dark:text-slate-400">/mo</span></div>
+                    <ul class="space-y-3 mb-8 text-sm text-slate-600 dark:text-slate-300 flex-grow">
+                        <li class="flex items-center justify-center"><svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Everything in Standard</li>
+                        <li class="flex items-center justify-center"><svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Priority Support (8h)</li>
+                        <li class="flex items-center justify-center"><svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>3 hrs/mo enhancements</li>
+                        <li class="flex items-center justify-center"><svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Performance Tuning</li>
+                    </ul>
+                    <button onclick="selectPlan('Premium Care')" class="w-full py-3 px-4 bg-white dark:bg-slate-700 border-2 border-slate-200 dark:border-slate-600 text-slate-900 dark:text-white font-bold rounded-lg hover:border-blue-600 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Select Premium</button>
+                </div>
+            </div>
+
+            <!-- Add-ons -->
+            <div class="max-w-4xl mx-auto reveal-on-scroll">
+                <h3 class="text-2xl font-bold text-slate-900 dark:text-white text-center mb-8">Optional Add-Ons (On Demand)</h3>
+                <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-slate-600 dark:text-slate-300">
+                            <thead class="bg-slate-50 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-700 text-xs uppercase text-slate-500 dark:text-slate-400 font-semibold">
+                                <tr>
+                                    <th class="px-6 py-4">Add-On</th>
+                                    <th class="px-6 py-4">Price</th>
+                                    <th class="px-6 py-4 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+                                    <td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Extra Development Hours</td>
+                                    <td class="px-6 py-4">$49 – $99 / hour</td>
+                                    <td class="px-6 py-4 text-right"><a href="#demo" onclick="selectPlan('Addon: Dev Hours')" class="text-blue-600 dark:text-blue-400 font-bold hover:underline">Inquire</a></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+                                    <td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Custom Plugin/Module</td>
+                                    <td class="px-6 py-4">$499 – $1,499</td>
+                                    <td class="px-6 py-4 text-right"><a href="#demo" onclick="selectPlan('Addon: Custom Plugin')" class="text-blue-600 dark:text-blue-400 font-bold hover:underline">Inquire</a></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+                                    <td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Data Migration</td>
+                                    <td class="px-6 py-4">$299 – $499</td>
+                                    <td class="px-6 py-4 text-right"><a href="#demo" onclick="selectPlan('Addon: Migration')" class="text-blue-600 dark:text-blue-400 font-bold hover:underline">Inquire</a></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+                                    <td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Emergency Support</td>
+                                    <td class="px-6 py-4">$199 – $299 / month</td>
+                                    <td class="px-6 py-4 text-right"><a href="#demo" onclick="selectPlan('Addon: Emergency')" class="text-blue-600 dark:text-blue-400 font-bold hover:underline">Inquire</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="mt-12 p-6 bg-green-50 dark:bg-green-900/20 rounded-xl border border-green-100 dark:border-green-800 text-center">
+                    <p class="text-green-800 dark:text-green-300 font-medium text-lg"><span class="mr-2">🛡️</span> "You own your CRM. No forced subscriptions. Support only when you need it."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEMO FORM (RESTORED & FIXED) -->
+    <section id="demo" class="py-20 bg-slate-900 dark:bg-slate-950 text-white transition-colors border-t border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold sm:text-4xl">Request a Free Demo</h2>
+                <p class="mt-4 text-slate-400">See how MyBestGuide can streamline your business.</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 md:p-10 shadow-2xl text-slate-900 dark:text-white transition-colors">
+                <!-- Success Message -->
+                <div id="form-success" class="hidden text-center py-10">
+                    <div class="w-20 h-20 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Request Sent!</h3>
+                    <p class="text-slate-500 mb-6">We will contact you shortly.</p>
+                    <button onclick="resetForm()" class="text-blue-600 font-bold hover:underline">Send another</button>
+                </div>
+
+                <!-- Form -->
+                <form id="demoForm" class="space-y-6" onsubmit="handleFormSubmit(event)">
+                    <input type="hidden" id="plan_interest" name="plan_interest" value="General Inquiry">
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="form-label">Full Name</label>
+                            <input type="text" id="name" required class="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-blue-500 transition-all" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label for="email" class="form-label">Work Email</label>
+                            <input type="email" id="email" required class="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-blue-500 transition-all" placeholder="john@company.com">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="company" class="form-label">Company</label>
+                            <input type="text" id="company" required class="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-blue-500 transition-all" placeholder="Acme Inc">
+                        </div>
+                        <div>
+                            <label for="country" class="form-label">Country</label>
+                            <select id="country" required class="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-blue-500 transition-all" onchange="toggleOtherCountryField()">
+                                <option value="" disabled selected>Select Country</option>
+                                <option value="US">United States</option>
+                                <option value="UK">United Kingdom</option>
+                                <option value="CA">Canada</option>
+                                <option value="AU">Australia</option>
+                                <option value="India">India</option>
+                                <option value="UAE">UAE</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="other-country-field" class="hidden">
+                        <label for="other_country" class="form-label">Other Country Name</label>
+                        <input type="text" id="other_country" class="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-blue-500">
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="services" class="form-label">Services</label>
+                            <select id="services" required class="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-blue-500">
+                                <option value="" disabled selected>Select Service</option>
+                                <option value="One-Time Setup">One-Time Setup</option>
+                                <option value="CRM Customization">CRM Customization</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="support_plan" class="form-label">Support Plan (Optional)</label>
+                            <select id="support_plan" class="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-blue-500">
+                                <option value="" selected>None</option>
+                                <option value="Basic">Basic Care</option>
+                                <option value="Standard">Standard Care</option>
+                                <option value="Premium">Premium Care</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="message" class="form-label">Message</label>
+                        <textarea id="message" rows="3" class="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-blue-500" placeholder="Tell us about your needs..."></textarea>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="btn-interaction w-full bg-blue-600 text-white font-bold text-lg py-4 rounded-lg hover:bg-blue-700 shadow-lg flex justify-center items-center gap-3">
+                        <span id="btnText">Get My Free Demo</span>
+                        <div id="spinner" class="spinner-container"><div class="ldio-double-ring"><div></div><div></div></div></div>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer
+        class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 pt-12 pb-8 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-2 md:col-span-1">
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center mr-2">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <span class="font-bold text-xl text-slate-900 dark:text-white">MyBestGuide<span
+                                class="text-blue-600 dark:text-blue-400">CRM</span></span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm">Simplifying customer relationships for small
+                        businesses worldwide.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-slate-900 dark:text-white mb-4">Product</h4>
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                        <li><a href="#features" class="hover:text-blue-600 dark:hover:text-blue-400">Features</a></li>
+                        <li><a href="#pricing" class="hover:text-blue-600 dark:hover:text-blue-400">Pricing</a></li>
+                        <li><a href="#" class="hover:text-blue-600 dark:hover:text-blue-400">Security</a></li>
+                        <li><a href="#" class="hover:text-blue-600 dark:hover:text-blue-400">Updates</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-slate-900 dark:text-white mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                        <li><a href="https://mybestguide.in/"
+                                class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</a></li>
+                        <li><a href="https://mybestguide.in/services"
+                                class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Services</a></li>
+                        <li><a href="https://mybestguide.in/portfolio"
+                                class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Projects</a></li>
+                        <li><a href="https://mybestguide.in/about"
+                                class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About Us</a></li>
+                        <li><a href="https://mybestguide.in/careers"
+                                class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Careers</a></li>
+                        <li><a href="https://mybestguide.in/contact"
+                                class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-slate-900 dark:text-white mb-4">Contact</h4>
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                        <li>
+                            <a href="mailto:mybestguide.in@gmail.com">
+                                mybestguide.in@gmail.com
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="tel:+917379848171">
+                                +91 8005414588
+                            </a>
+                        </li>
+
+                        <li class="mt-4 flex space-x-4">
+                            <!-- Social Placeholders -->
+                            <div class="w-6 h-6 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+                            <div class="w-6 h-6 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+                            <div class="w-6 h-6 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-100 dark:border-slate-800 pt-8 text-center text-sm text-slate-400">
+                &copy; 2026 MyBestGuide Solutions. All rights reserved.
+            </div>
+        </div>
+    </footer>
+    <!-- UTILITIES -->
+    <button id="scroll-to-top" class="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-40 p-3 rounded-full bg-blue-600 text-white shadow-lg opacity-0 translate-y-10 invisible transition-all duration-300 group">
+        <svg class="w-6 h-6 group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+    </button>
+
+    <div id="mobile-sticky-cta" class="mobile-sticky-bar fixed bottom-0 left-0 w-full bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 p-4 shadow-2xl z-40 md:hidden flex justify-between items-center pb-safe">
+        <div class="flex flex-col">
+            <span class="text-xs text-orange-600 font-bold uppercase">Launch Offer</span>
+            <span class="text-sm font-bold text-slate-900 dark:text-white">Own Your Data</span>
+        </div>
+        <a href="#demo" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-bold text-sm shadow-lg hover:bg-blue-700">Request Demo</a>
+    </div>
+
+    <div id="wa-container">
+        <a href="https://wa.me/918005414588?text=Hi%20I%20am%20interested%20in%20CRM" target="_blank" class="whatsapp-float">💬</a>
+        <span class="wa-close" onclick="closeWA()">✖</span>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Preloader
+        window.addEventListener("load", () => setTimeout(() => {
+            document.getElementById("preloader").classList.add("hide");
+            document.body.classList.remove("loading");
+        }, 2000));
+
+        // Typewriter
+        const text = "We Build. You Grow. Simple..!";
+        let i = 0, isDeleting = false;
+        function typeEffect() {
+            const el = document.getElementById("typewriter");
+            if (!el) return;
+            el.textContent = text.substring(0, isDeleting ? i-- : i++);
+            if (!isDeleting && i > text.length) setTimeout(() => isDeleting = true, 1200);
+            if (isDeleting && i === 0) isDeleting = false;
+            setTimeout(typeEffect, isDeleting ? 30 : 60);
+        }
+        document.addEventListener("DOMContentLoaded", typeEffect);
+
+        // Dark Mode
+        const toggleTheme = () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            updateIcons();
+        };
+        const updateIcons = () => {
+            const isDark = document.documentElement.classList.contains('dark');
+            ['theme-toggle-light-icon', 'mobile-theme-toggle-light-icon'].forEach(id => document.getElementById(id)?.classList.toggle('hidden', isDark));
+            ['theme-toggle-dark-icon', 'mobile-theme-toggle-dark-icon'].forEach(id => document.getElementById(id)?.classList.toggle('hidden', !isDark));
+        };
+        document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
+        document.getElementById('mobile-theme-toggle')?.addEventListener('click', toggleTheme);
+        updateIcons();
+
+        // Scroll & Menu
+        const scrollBtn = document.getElementById('scroll-to-top');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const stickyCTA = document.getElementById('mobile-sticky-cta');
+        const navbar = document.getElementById('navbar');
+
+        document.getElementById('mobile-menu-btn')?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('#mobile-menu a').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+        document.getElementById('scroll-to-top')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) navbar.classList.add('shadow-md'); else navbar.classList.remove('shadow-md');
+            if (window.scrollY > 500) scrollBtn.classList.remove('invisible', 'opacity-0', 'translate-y-10'); else scrollBtn.classList.add('invisible', 'opacity-0', 'translate-y-10');
+            if (window.scrollY > 600) stickyCTA.classList.add('visible'); else stickyCTA.classList.remove('visible');
+        });
+
+        // Demo Form Logic
+        function selectPlan(plan) {
+            document.getElementById('plan_interest').value = plan;
+            const demoSec = document.getElementById('demo');
+            demoSec.scrollIntoView({ behavior: 'smooth' });
+            const msgInput = document.getElementById('message');
+            msgInput.placeholder = `I'm interested in ${plan}...`;
+            msgInput.focus();
+        }
+
+        function toggleOtherCountryField() {
+            const val = document.getElementById('country').value;
+            const other = document.getElementById('other-country-field');
+            if (val === 'Other') other.classList.remove('hidden'); else other.classList.add('hidden');
+        }
+
+        function closeWA() { document.getElementById('wa-container').style.display = 'none'; }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const spinner = document.getElementById('spinner');
+            const btnText = document.getElementById('btnText');
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const company = document.getElementById('company').value;
+            const country = document.getElementById('country').value;
+            const services = document.getElementById('services').value;
+            const message = document.getElementById('message').value;
+            const plan = document.getElementById('plan_interest').value;
+
+            if(!name || !email || !company) return alert('Please fill required fields');
+
+            btn.disabled = true;
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+            btnText.textContent = "Processing...";
+            spinner.classList.add('active');
+
+            const waMsg = `*New Demo Request*\n\nName: ${name}\nEmail: ${email}\nCompany: ${company}\nCountry: ${country}\nService: ${services}\nPlan: ${plan}\nMsg: ${message}`;
+            const url = `https://wa.me/918005414588?text=${encodeURIComponent(waMsg)}`;
+            
+            window.open(url, '_blank');
+
+            setTimeout(() => {
+                document.getElementById('demoForm').classList.add('hidden');
+                document.getElementById('form-success').classList.remove('hidden');
+                document.getElementById('demo').scrollIntoView({ behavior: 'smooth' });
+            }, 1500);
+        }
+
+        function resetForm() {
+            document.getElementById('demoForm').reset();
+            document.getElementById('demoForm').classList.remove('hidden');
+            document.getElementById('form-success').classList.add('hidden');
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = false;
+            btn.classList.remove('opacity-80', 'cursor-not-allowed');
+            document.getElementById('btnText').textContent = "Get My Free Demo";
+            document.getElementById('spinner').classList.remove('active');
+        }
+
+        // Testimonial Carousel
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('testimonial-container');
+            const nextBtn = document.getElementById('next-slide');
+            const prevBtn = document.getElementById('prev-slide');
+            if(container && nextBtn) {
+                nextBtn.addEventListener('click', () => container.scrollBy({ left: container.clientWidth/2, behavior: 'smooth' }));
+                prevBtn.addEventListener('click', () => container.scrollBy({ left: -container.clientWidth/2, behavior: 'smooth' }));
+            }
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
